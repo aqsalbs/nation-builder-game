@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nation Builder Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #007BFF;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+    main {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+    button {
+      background: #007BFF;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .log {
+      background: #f9f9f9;
+      padding: 10px;
+      margin-top: 20px;
+      border-radius: 5px;
+      height: 200px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Nation Builder Game</h1>
+  <p>Bangun negara impianmu!</p>
+</header>
+
+<main>
+  <h2>Status Negara</h2>
+  <p><b>Ekonomi:</b> <span id="economy">50</span></p>
+  <p><b>Kesejahteraan:</b> <span id="welfare">50</span></p>
+  <p><b>Militer:</b> <span id="military">50</span></p>
+
+  <h2>Aksi</h2>
+  <button onclick="buildEconomy()">Bangun Ekonomi</button>
+  <button onclick="improveWelfare()">Tingkatkan Kesejahteraan</button>
+  <button onclick="strengthenMilitary()">Perkuat Militer</button>
+
+  <div class="log" id="log">
+    <p>Game dimulai...</p>
+  </div>
+</main>
+
+<script>
+  let economy = 50;
+  let welfare = 50;
+  let military = 50;
+
+  function updateStatus() {
+    document.getElementById('economy').textContent = economy;
+    document.getElementById('welfare').textContent = welfare;
+    document.getElementById('military').textContent = military;
+  }
+
+  function logEvent(msg) {
+    const logDiv = document.getElementById('log');
+    logDiv.innerHTML += `<p>${msg}</p>`;
+    logDiv.scrollTop = logDiv.scrollHeight;
+  }
+
+  function buildEconomy() {
+    economy += 5;
+    welfare -= 2;
+    logEvent("Ekonomi meningkat! Kesejahteraan sedikit menurun.");
+    updateStatus();
+  }
+
+  function improveWelfare() {
+    welfare += 5;
+    economy -= 2;
+    logEvent("Kesejahteraan meningkat! Ekonomi sedikit menurun.");
+    updateStatus();
+  }
+
+  function strengthenMilitary() {
+    military += 5;
+    welfare -= 3;
+    logEvent("Militer diperkuat! Kesejahteraan menurun.");
+    updateStatus();
+  }
+</script>
+
+</body>
+</html>
